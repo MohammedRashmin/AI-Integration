@@ -1,0 +1,73 @@
+### Poddy API Test File
+
+### 1. User Registration
+POST {{baseUrl}}/api/users/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+### 2. User Login
+POST {{baseUrl}}/api/users/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 3. Get User Profile (requires auth)
+GET {{baseUrl}}/api/users/profile
+Authorization: Bearer {{authToken}}
+
+### 4. Create Business (requires auth)
+POST {{baseUrl}}/api/business
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Coffee Corner",
+  "category": "Food & Beverage",
+  "subcategory": "Coffee Shop",
+  "address": "123 Main St, City, State"
+}
+
+### 5. Update Business (requires auth)
+PUT {{baseUrl}}/api/business/1
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Coffee Corner Updated",
+  "category": "Food & Beverage",
+  "subcategory": "Coffee Shop",
+  "address": "123 Main St, City, State",
+  "about": "A cozy coffee shop serving premium coffee and pastries"
+}
+
+### 6. Generate Business Description (requires auth)
+POST {{baseUrl}}/api/business/1/generate-description
+Authorization: Bearer {{authToken}}
+
+### 7. Get Loyalty Program Suggestions (requires auth)
+POST {{baseUrl}}/api/loyalty/1/suggestions
+Authorization: Bearer {{authToken}}
+
+### 8. Update Loyalty Program (requires auth)
+PUT {{baseUrl}}/api/loyalty/1
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "welcomeGift": "Free coffee on first visit",
+  "silverReward": "Monthly coffee subscription discount",
+  "goldReward": "VIP access to exclusive coffee tastings"
+}
+
+### Variables
+@baseUrl = https://localhost:5195
+@authToken = your-jwt-token-here
